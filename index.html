@@ -1,0 +1,1450 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>装修有数 · V0.2 本地体验版</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f6f6f0;
+      color: #203d36;
+      font:
+        15px/1.6 "PingFang SC",
+        "Microsoft Yahei",
+        sans-serif;
+      --g: #155847;
+      --o: #b64927;
+    }
+    header {
+      background: white;
+      border-bottom: 1px solid #dedfd7;
+    }
+    header > div,
+    main {
+      max-width: 1120px;
+      margin: auto;
+      padding: 0 24px;
+    }
+    header > div,
+    .row,
+    nav,
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: space-between;
+    }
+    header > div {
+      height: 76px;
+    }
+    .logo {
+      font-size: 21px;
+      font-weight: 750;
+      letter-spacing: 1px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit;
+      border-radius: 10px;
+      padding: 10px 16px;
+      background: white;
+      border: 1px solid #d7ded6;
+      cursor: pointer;
+    }
+    button {
+      font-weight: 550;
+    }
+    button:hover {
+      filter: brightness(0.94);
+    }
+    nav button,
+    .link {
+      border: none;
+      background: transparent;
+      color: #586d65;
+      padding: 8px 14px;
+    }
+    nav .on,
+    .tag {
+      background: #e4efe5;
+      color: var(--g);
+    }
+    .primary {
+      background: var(--g);
+      color: white;
+      border-color: transparent;
+    }
+    .tag,
+    small {
+      font-size: 13px;
+    }
+    .tag {
+      padding: 4px 9px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+    small,
+    .muted {
+      color: #687971;
+    }
+    main {
+      padding-bottom: 100px;
+    }
+    .top {
+      margin: 32px 0 20px;
+      flex-wrap: wrap;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 26px;
+    }
+    h2 {
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+    .hero {
+      background: #124f43;
+      color: #fffdf0;
+      border-radius: 21px;
+      position: relative;
+      overflow: hidden;
+      padding: 30px 34px;
+    }
+    .hero svg {
+      position: absolute;
+      right: 3%;
+      height: 100%;
+      width: 40%;
+      top: 0;
+    }
+    .hero > div {
+      position: relative;
+      width: 56%;
+    }
+    .hero small {
+      color: #d1e4d9;
+    }
+    .big,
+    b,
+    strong {
+      font-family: "Avenir Next", "Helvetica Neue", sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    .big {
+      font-size: clamp(34px, 5vw, 52px);
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: -1px;
+    }
+    .bar {
+      margin: 23px 0 10px;
+      height: 10px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ffffff27;
+      display: flex;
+    }
+    .bar i {
+      display: block;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.12fr 1fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    section {
+      border: 1px solid #e4e6dd;
+      border-radius: 17px;
+      background: white;
+      padding: 23px;
+      min-width: 0;
+    }
+    .line {
+      padding: 14px 0;
+      border-bottom: 1px solid #edf0ea;
+      overflow-wrap: anywhere;
+    }
+    .line:last-child {
+      border: 0;
+    }
+    .line b {
+      white-space: nowrap;
+    }
+    .line .link {
+      padding: 2px;
+      color: var(--g);
+    }
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 10px;
+    }
+    .bad {
+      color: var(--o);
+    }
+    .notice {
+      background: #fff0da;
+      color: #884316;
+      border-radius: 10px;
+      padding: 12px;
+      margin: 12px 0;
+    }
+    .summary {
+      background: #edf4eb;
+      padding: 14px;
+      border-radius: 11px;
+      margin: 12px 0;
+    }
+    .summary strong {
+      font-size: 23px;
+      display: block;
+    }
+    footer {
+      text-align: center;
+      margin: 26px auto;
+      font-size: 13px;
+      color: #6e7a71;
+    }
+    dialog {
+      width: min(450px, 94vw);
+      border: 0;
+      border-radius: 20px;
+      padding: 24px;
+      color: inherit;
+      max-height: 90dvh;
+    }
+    dialog::backdrop {
+      background: #0a292572;
+      backdrop-filter: blur(3px);
+    }
+    label {
+      display: block;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+    input,
+    select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 4px;
+      font-size: 16px;
+    }
+    form .primary {
+      width: 100%;
+      margin-top: 14px;
+    }
+    dialog .row h2 {
+      margin: 0;
+    }
+    button:disabled {
+      opacity: 0.45;
+    }
+    details {
+      margin-top: 14px;
+    }
+    summary {
+      cursor: pointer;
+      color: var(--g);
+    }
+    .actions {
+      justify-content: flex-start;
+      flex-wrap: wrap;
+    }
+    #alert {
+      background: #ffe4bb;
+      text-align: center;
+    }
+    @media (max-width: 760px) {
+      header > div,
+      main {
+        padding: 0 15px;
+      }
+      header > div {
+        height: 62px;
+      }
+      main {
+        padding-bottom: 95px;
+      }
+      nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: white;
+        padding: 9px 8px calc(9px + env(safe-area-inset-bottom));
+        z-index: 2;
+        gap: 0;
+        border-top: 1px solid #ddd;
+      }
+      nav button {
+        padding: 9px 12px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin-top: 14px;
+      }
+      .hero,
+      section {
+        padding: 18px;
+      }
+      .hero > div {
+        width: 100%;
+      }
+      .hero svg {
+        height: 100px;
+        width: 32%;
+        right: 0;
+        opacity: 0.65;
+      }
+      .hero .big {
+        font-size: 30px;
+      }
+      .top {
+        margin: 20px 0 14px;
+        gap: 10px;
+      }
+      h1 {
+        font-size: 21px;
+      }
+      .actions {
+        gap: 7px;
+      }
+      button {
+        padding: 9px 12px;
+      }
+      .hero small {
+        font-size: 12px;
+      }
+      .bar {
+        margin-top: 29px;
+      }
+      .logo {
+        font-size: 18px;
+      }
+      .row {
+        gap: 8px;
+      }
+      .line {
+        font-size: 14px;
+      }
+    }
+    nav:empty {
+      display: none;
+    }
+    .intro {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      align-items: center;
+      padding: 54px 0 20px;
+      gap: 42px;
+    }
+    .intro h1 {
+      font-size: clamp(48px, 5vw, 74px);
+      line-height: 1.16;
+      letter-spacing: -2px;
+      margin: 21px 0;
+    }
+    .intro p {
+      font-size: 18px;
+      color: #48645a;
+      line-height: 1.9;
+    }
+    .intro .actions {
+      margin: 28px 0 14px;
+    }
+    .try {
+      background: #134e43;
+      color: #fffbea;
+      border: 0;
+      padding: 28px 34px;
+      border-radius: 24px;
+    }
+    .try svg {
+      display: block;
+      width: 92%;
+      max-height: 217px;
+      margin: auto;
+    }
+    .try small {
+      color: #d1e7d8;
+    }
+    .try input {
+      accent-color: #ffc775;
+      padding: 0;
+      margin: 17px 0;
+    }
+    .try strong {
+      display: block;
+      font-size: 32px;
+    }
+    .sun {
+      background: #ffcf88;
+      color: #234337;
+      border: 0;
+      margin-top: 12px;
+      width: 100%;
+    }
+    .strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 18px 0;
+    }
+    .strip button {
+      text-align: left;
+      padding: 20px;
+      background: #fff;
+      border-color: #e2e5da;
+      color: #61736b;
+      font-size: 14px;
+    }
+    .strip h2 {
+      margin: 6px 0;
+      color: #164e40;
+      font-size: 19px;
+    }
+    .strip button:hover {
+      border-color: #65937d;
+    }
+    .strip small {
+      color: #997040;
+    }
+    .line b {
+      white-space: normal;
+    }
+    #switcher button {
+      font-size: 14px;
+    }
+    @media (max-width: 760px) {
+      .intro {
+        display: block;
+        padding: 24px 0 0;
+      }
+      .intro h1 {
+        font-size: 39px;
+        margin: 14px 0;
+      }
+      .intro p {
+        font-size: 15px;
+      }
+      .try {
+        margin-top: 20px;
+        padding: 19px;
+      }
+      .try svg {
+        max-height: 135px;
+      }
+      .strip {
+        grid-template-columns: 1fr;
+        gap: 9px;
+      }
+      .strip button {
+        padding: 12px 17px;
+      }
+      .strip h2 {
+        margin: 0;
+      }
+      .strip small {
+        float: right;
+      }
+      .intro .actions {
+        margin: 16px 0 8px;
+      }
+      #switcher button {
+        padding: 8px;
+        font-size: 13px;
+      }
+      .line b {
+        max-width: 52%;
+      }
+      .line button {
+        padding: 8px;
+      }
+      .line .link {
+        overflow-wrap: anywhere;
+      }
+    }
+  </style>
+  <header>
+    <div>
+      <div class="logo">
+        <svg width="34" height="34" viewBox="0 0 34 34">
+          <rect width="34" height="34" rx="10" fill="#155847" />
+          <path
+            d="M6 17L17 7 28 17M10 16V26H24V16M14 18H20M14 22H20"
+            fill="none"
+            stroke="#ffdc96"
+            stroke-width="2"
+          /></svg
+        >装修有数
+      </div>
+      <nav></nav>
+      <div id="switcher"></div>
+    </div>
+  </header>
+  <div id="alert"></div>
+  <main></main>
+  <dialog></dialog>
+  <template id="room"
+    ><svg
+      viewBox="0 0 420 245"
+      fill="none"
+      stroke="#c4d9b7"
+      stroke-width="1.6"
+      stroke-linejoin="round"
+    >
+      <path
+        d="M14 216H411M115 229H318M205 21H338V170H205Z M212 28H331V163H212ZM271 28V163M212 92H331"
+        opacity=".7"
+      />
+      <circle cx="300" cy="59" r="17" fill="#ffc775" stroke="none" />
+      <path d="M214 115L230 99 253 114 294 82 330 112M46 203V78M27 204H65M46 78Q48 38 94 49V60" />
+      <path d="M66 83Q91 29 120 83Z" fill="#f2ba74" stroke="#ffd8a6" />
+      <path d="M90 202L86 216M293 201L298 216" stroke-width="5" />
+      <rect x="86" y="112" width="210" height="78" rx="17" fill="#50816a" />
+      <path d="M191 113V166" />
+      <rect x="68" y="151" width="246" height="52" rx="13" fill="#4d816a" />
+      <rect x="98" y="162" width="186" height="24" rx="10" fill="#80a88c" />
+      <path d="M191 162V186M97 162V202M285 162V202" />
+      <rect
+        x="116"
+        y="125"
+        width="38"
+        height="38"
+        rx="7"
+        transform="rotate(-12 135 144)"
+        fill="#edaa62"
+      />
+      <path d="M233 130L268 135 261 165 227 160Z" fill="#eee2bb" />
+      <path d="M361 180Q350 110 386 88M362 176Q376 124 342 111M361 176Q377 147 395 146" />
+      <path
+        d="M363 133Q355 97 391 79Q390 114 363 133M361 149Q359 112 326 108Q334 138 361 149M363 171Q366 146 404 138Q398 168 363 171"
+        fill="#88a988"
+      />
+      <path d="M339 177H383L376 216H346Z" fill="#d99c62" /></svg
+  ></template>
+  <script>
+    "use strict";
+    const $ = (q) => document.querySelector(q),
+      D = $("dialog"),
+      key = "reno-public-v02",
+      cats =
+        "设计 前期拆除 基础施工 主材 暖通 全屋定制 厨卫 家电 家具 软装 智能家居 入住准备 其他".split(
+          " ",
+        ),
+      pages = ["总览", "预算", "流水", "资金", "我的"];
+    const esc = (s) =>
+      String(s)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll(">", "&gt;");
+    const money = (n) => "¥" + (n / 100).toLocaleString("zh-CN", { maximumFractionDigits: 2 }),
+      yuan = (n) => Math.round(Number(n) * 100),
+      sum = (a) => a.reduce((x, y) => x + y, 0);
+    function day(n = 0) {
+      let d = new Date();
+      d.setDate(d.getDate() + n);
+      return new Date(+d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    }
+    function sample() {
+      return {
+        v: 1,
+        name: "晴川小家",
+        review: { 0: 1, 1: 1, 2: 1, 3: 1, 4: 2, 5: 1, 6: 1, 7: 1 },
+        budget: 30000000,
+        reserve: 1500000,
+        cash: 4500000,
+        items: [
+          ["基础施工", 2, 86000, 48000, 7],
+          ["中央空调", 4, 32000, 20000, 18],
+          ["全屋柜体", 5, 56000, 14000, 45],
+          ["地板及瓷砖", 3, 26000, 26000],
+          ["客厅沙发", 8, 8000],
+          ["厨房电器", 7, 24000],
+          ["卫浴及五金", 6, 16000],
+          ["窗帘与灯具", 9, 20000],
+        ].map(([name, c, t, p, d], i) => ({
+          name,
+          c,
+          total: t * 100,
+          ...(i === 5 ? { plan: 2750000 } : i === 6 ? { plan: 1800000 } : {}),
+          signed: !!p,
+          due: d ? day(d) : "",
+          logs: p ? [{ kind: "付款", n: p * 100, date: day(-20 + i * 4) }] : [],
+        })),
+      };
+    }
+    let book = sample(),
+      demo = true,
+      page = 0,
+      raw = null,
+      blocked = false;
+    function warn(s) {
+      $("#alert").textContent = s;
+    }
+    try {
+      raw = localStorage.getItem(key);
+      if (raw) {
+        book = validate(JSON.parse(raw));
+        demo = false;
+      }
+    } catch {
+      blocked = true;
+      warn("本地存储不可用或旧数据异常，当前仅供临时体验，请导出备份。");
+    }
+    function validate(b) {
+      const str = (s) => typeof s === "string" && s.length <= 80,
+        num = (n) => Number.isSafeInteger(n) && n >= 0 && n <= 1e12,
+        date = (s) => typeof s === "string" && /^\d{4}-\d\d-\d\d$/.test(s) && !isNaN(Date.parse(s));
+      if (
+        b.v !== 1 ||
+        (b.review !== undefined &&
+          (!b.review ||
+            typeof b.review !== "object" ||
+            Array.isArray(b.review) ||
+            Object.values(b.review).some((x) => ![0, 1, 2].includes(x)))) ||
+        !str(b.name) ||
+        ![b.budget, b.reserve].every(num) ||
+        !num(Math.abs(b.cash)) ||
+        typeof b.cash !== "number" ||
+        !Array.isArray(b.items) ||
+        b.items.length > 3000
+      )
+        throw Error();
+      for (let i of b.items) {
+        if (
+          !str(i.name) ||
+          ["plan", "base"].some((k) => i[k] !== undefined && !num(i[k])) ||
+          (i.check !== undefined && (!Number.isInteger(i.check) || i.check < 0 || i.check >= 14)) ||
+          !Number.isInteger(i.c) ||
+          !cats[i.c] ||
+          !num(i.total) ||
+          typeof i.signed !== "boolean" ||
+          !(i.due === "" || date(i.due)) ||
+          !Array.isArray(i.logs)
+        )
+          throw Error();
+        let p = 0,
+          h = 0;
+        for (let l of i.logs) {
+          if (
+            !num(l.n) ||
+            !date(l.date) ||
+            !["付款", "退款", "意向金", "退意向金", "抵扣"].includes(l.kind)
+          )
+            throw Error();
+          p += paid(l);
+          h += hold(l);
+          if (p < 0 || h < 0) throw Error();
+        }
+      }
+      return b;
+    }
+    function paid(l) {
+      return l.n * ({ 付款: 1, 退款: -1, 抵扣: 1 }[l.kind] || 0);
+    }
+    function hold(l) {
+      return l.n * ({ 意向金: 1, 退意向金: -1, 抵扣: -1 }[l.kind] || 0);
+    }
+    function calc(b) {
+      let rows = b.items.map((i, id) => {
+        let p = sum(i.logs.map(paid)),
+          h = sum(i.logs.map(hold)),
+          rest = Math.max(0, i.total - p);
+        return { ...i, id, p, h, rest };
+      });
+      let amounts = [
+          sum(rows.map((i) => i.p)),
+          sum(rows.map((i) => (i.signed ? i.rest : 0))),
+          sum(rows.map((i) => (i.signed ? 0 : i.rest))),
+          b.reserve,
+        ],
+        free = b.budget - sum(amounts);
+      let due = rows
+        .filter((i) => i.signed && i.rest && i.due && i.due <= day(30))
+        .sort((a, b) => a.due.localeCompare(b.due));
+      return {
+        rows,
+        amounts,
+        free,
+        due,
+        need: sum(due.map((i) => i.rest)),
+        held: sum(rows.map((i) => i.h)),
+        missing: rows.filter((i) => i.signed && i.rest && !i.due).length,
+      };
+    }
+    function save() {
+      for (const i of book.items) if (i.signed || i.plan < sum(i.logs.map(paid))) delete i.plan;
+      if (!demo && !blocked)
+        try {
+          if (localStorage.getItem(key) !== raw) throw Error();
+          let s = JSON.stringify(book);
+          localStorage.setItem(key, s);
+          raw = s;
+        } catch {
+          blocked = true;
+          warn("未能保存，可能有其他窗口修改或空间不足。请立即导出备份。");
+        }
+      D.close();
+      render();
+    }
+    const btn = (s, f, c = "") =>
+        '<button type="button" class="' + c + '" onclick="' + f + '">' + s + "</button>",
+      line = (s, v) => '<div class="line row"><div>' + s + "</div><b>" + v + "</b></div>",
+      panel = (s, v) => "<section><h2>" + s + "</h2>" + v + "</section>",
+      note = (s) => '<div class="notice">' + s + "</div>",
+      colors = ["#73b9a3", "#f4bc70", "#bacde6", "#e99c86"];
+    function go(n) {
+      page = n;
+      render();
+      scrollTo(0, 0);
+    }
+    function render() {
+      let { rows, amounts, free, due, need, held, missing } = calc(book),
+        cash = book.cash,
+        grid = "",
+        logs = rows
+          .flatMap((i) => i.logs.map((l, j) => ({ ...l, i, j })))
+          .reverse()
+          .sort((a, b) => b.date.localeCompare(a.date));
+      $("nav").innerHTML = pages
+        .map((p, i) => btn(p, "go(" + i + ")", i === page ? "on" : ""))
+        .join("");
+      $("#switcher").innerHTML = demo
+        ? raw
+          ? btn("返回我的账本", "location.reload()")
+          : btn("创建我的账本", "settings(true)")
+        : btn("查看示例", "example()", "link");
+      let hero =
+        '<div class="hero">' +
+        $("#room").innerHTML +
+        "<div>扣除预留后，预计" +
+        (free < 0 ? "超出预算" : "还能安排") +
+        '<div class="big">' +
+        money(Math.abs(free)) +
+        "</div><small>总预算 " +
+        money(book.budget) +
+        "　·　预留 " +
+        money(book.reserve) +
+        '</small><div class="bar">' +
+        amounts
+          .map(
+            (n, i) =>
+              '<i style="background:' +
+              colors[i] +
+              ";width:" +
+              (n / Math.max(1, book.budget, sum(amounts))) * 100 +
+              '%"></i>',
+          )
+          .join("") +
+        "</div><small>预计花费 " +
+        money(sum(amounts) - book.reserve) +
+        "　 /　 仅含已录项目</small></div></div>";
+      let split = panel(
+        "预算花在哪里",
+        amounts
+          .map((n, i) =>
+            line(
+              '<span class="dot" style="background:' +
+                colors[i] +
+                '"></span>' +
+                ["已付成本", "合同待付", "还没定的项目估价", "应急预留"][i],
+              money(n),
+            ),
+          )
+          .join("") + btn("查看预算清单 →", "go(1)", "link"),
+      );
+      let funds = panel(
+        "近期付款 · 未来 30 天",
+        '<div class="summary row"><div>当前可用<strong>' +
+          money(cash) +
+          "</strong></div><div>到期待付<strong>" +
+          money(need) +
+          "</strong></div></div>" +
+          (need > cash ? note("按当前余额还差 " + money(need - cash)) : "") +
+          (missing ? note(missing + " 项合同未填日期，未计入近期付款。") : "") +
+          (due
+            .map((i) =>
+              line(
+                btn(esc(i.name), "item(" + i.id + ")", "link") +
+                  "<br><small>" +
+                  (i.due < day() ? "已逾期 · " : "") +
+                  i.due +
+                  "</small>",
+                money(i.rest),
+              ),
+            )
+            .join("") || "<small>暂无已登记的到期款项</small>") +
+          "<p><small>按合同剩余全款计算，包含逾期款。</small></p>",
+      );
+      if (page === 0)
+        grid =
+          hero +
+          toolsPanel() +
+          (rows.some((i) => !i.total && !i.p) ? note("有项目未填价格，预计花费可能偏低。") : "") +
+          '<div class="grid">' +
+          split +
+          funds +
+          "</div>";
+      if (page === 1)
+        grid =
+          '<div class="grid">' +
+          panel(
+            "预算清单　" + btn("＋ 添加项目", "item()"),
+            rows
+              .map((i) =>
+                line(
+                  btn(esc(i.name), "item(" + i.id + ")", "link") +
+                    "<br><small>" +
+                    cats[i.c] +
+                    " · " +
+                    (i.signed ? "已确定" : "估价") +
+                    " · 已付 " +
+                    money(i.p) +
+                    (i.h ? " · 意向金 " + money(i.h) : "") +
+                    "</small>",
+                  money(Math.max(i.total, i.p)),
+                ),
+              )
+              .join("") || "先添加一项准备买的东西。",
+          ) +
+          panel(
+            "分类预计花费",
+            cats
+              .map((c, k) => {
+                let a = rows.filter((i) => i.c === k);
+                return a.length ? line(c, money(sum(a.map((i) => i.rest + i.p)))) : "";
+              })
+              .join("") + "<small>点击项目名可修改总价、付款日期或追加付款。</small>",
+          ) +
+          "</div>";
+      if (page === 2)
+        grid = panel(
+          "收支流水 · 净流出 " + money(amounts[0] + held),
+          logs
+            .map((l) =>
+              line(
+                esc(l.i.name) + " · " + l.kind + "<br><small>" + l.date + "</small>",
+                money(l.n) +
+                  (l.j === l.i.logs.length - 1 ? btn("撤销", "undo(" + l.i.id + ")", "link") : ""),
+              ),
+            )
+            .join("") || "还没有流水，点击「记一笔」开始。",
+        );
+      if (page === 3)
+        grid =
+          '<div class="grid">' +
+          funds +
+          panel(
+            "资金核对",
+            line("可退意向金占用", money(held)) +
+              line("合同待付合计", money(amounts[1])) +
+              '<p class="muted">可用资金按当前余额录入，之后的付款、退款自动增减。补录历史交易后请重新核对余额。</p>' +
+              btn("校准余额与预算", "settings()"),
+          ) +
+          "</div>";
+      if (page === 4)
+        grid =
+          '<div class="grid">' +
+          panel(
+            "账本设置",
+            btn("修改预算与余额", "settings()") +
+              "<p>此版本支持一个个人账本。示例修改仅在本次体验有效。</p>",
+          ) +
+          panel(
+            "本机数据",
+            "<p>个人账本仅保存在当前浏览器，未加密、不同步。清理数据、更换浏览器或移动网页文件可能导致无法读取。请定期导出并妥善保存。</p><br>" +
+              btn("导出当前账本", "backup()") +
+              " " +
+              btn("恢复备份", "restore()"),
+          ) +
+          "</div>";
+      if (page === 5 || page === 6)
+        grid = btn("← 返回总览", "go(0)", "link") + (page === 5 ? decisions() : checklist());
+      if (page === 1) grid = btn("核对漏项", "go(6)") + " " + btn("升级清单", "go(5)") + grid;
+      if (
+        page === 0 &&
+        !demo &&
+        book.items.length &&
+        (lastExport() === "暂无" || lastExport() <= day(-7))
+      )
+        grid += note(
+          "请保留一份本机账本副本。清理浏览器可能丢失数据。 " + btn("导出备份", "backup()"),
+        );
+      if (page === 4 && !demo)
+        grid +=
+          note("上次请求导出：" + lastExport() + "。请核实文件已保存。") +
+          btn("清除本机账本", "erase()");
+      $("main").innerHTML =
+        '<div class="top row"><div><h1>' +
+        esc(book.name) +
+        " " +
+        (demo ? '<span class="tag">示例账本</span>' : "") +
+        "</h1><small>" +
+        (demo ? "随意试算，刷新后重置" : "本机账本 · 请定期备份") +
+        '</small></div><div class="actions">' +
+        btn(
+          "算一算",
+          demo && book.items[4]?.name === "客厅沙发" ? "simulate(4,18000)" : "simulate()",
+        ) +
+        btn("＋ 记一笔", "record()", "primary") +
+        "</div></div>" +
+        grid +
+        "<footer>装修有数　·　V0.2 本地体验版　" +
+        btn("备份与恢复", "go(4)", "link") +
+        "</footer>";
+    }
+    function example() {
+      if (blocked && !confirm("当前修改可能未保存，确定切换？")) return;
+      demo = true;
+      book = sample();
+      go(0);
+    }
+    const field = (label, k, v = "", t = "text") =>
+      "<label>" +
+      label +
+      '<input required name="' +
+      k +
+      '" value="' +
+      esc(v) +
+      '" ' +
+      (t === "money"
+        ? 'type="number" min="' +
+          (k === "cash" ? "-10000000000" : "0") +
+          '" max="10000000000" step="0.01" inputmode="decimal"'
+        : t === "date"
+          ? 'type="date"'
+          : 'maxlength="60"') +
+      "></label>";
+    const select = (s, k, list, x = 0) =>
+      "<label>" +
+      s +
+      '<select name="' +
+      k +
+      '">' +
+      list
+        .map(
+          (n, i) =>
+            '<option value="' + i + '" ' + (i === x ? "selected" : "") + ">" + esc(n) + "</option>",
+        )
+        .join("") +
+      "</select></label>";
+    function modal(title, body, submit, fn) {
+      D.innerHTML =
+        '<div class="row"><h2>' +
+        title +
+        "</h2>" +
+        btn("关闭", "D.close()", "link") +
+        "</div><form>" +
+        body +
+        '<p class="bad" id="error"></p><button class="primary">' +
+        submit +
+        "</button></form>";
+      $("form").onsubmit = (e) => {
+        e.preventDefault();
+        let o = Object.fromEntries(new FormData(e.target));
+        if (o.name !== undefined && !o.name.trim()) return fail("请填写名称");
+        fn(o);
+      };
+      if (!D.open) D.showModal();
+      D.scrollTop = 0;
+    }
+    function fail(s) {
+      $("#error").textContent = s;
+    }
+    function settings(fresh = false) {
+      let b = fresh ? { name: "我的新家", budget: "", reserve: 0, cash: 0, items: [] } : book;
+      modal(
+        fresh ? "创建我的账本" : "修改账本",
+        field("名称", "name", b.name) +
+          field("总预算（元）", "budget", fresh ? "" : b.budget / 100, "money") +
+          field("其中，应急预留", "reserve", b.reserve / 100, "money") +
+          field("现在手头可用的装修款", "cash", b.cash / 100, "money") +
+          "<small>余额用于近期付款提醒。还没确定可以先填 0。</small>" +
+          (fresh ? "<p>已内置 13 类装修项目，可在预算中逐项添加。</p>" : ""),
+        "保存",
+        (o) => {
+          if (yuan(o.reserve) > yuan(o.budget)) return fail("预留不能高于总预算");
+          book = {
+            v: 1,
+            name: o.name,
+            budget: yuan(o.budget),
+            cash: yuan(o.cash),
+            reserve: yuan(o.reserve),
+            items: b.items,
+            review: b.review || {},
+          };
+          if (fresh) {
+            demo = false;
+            if (!blocked)
+              try {
+                localStorage.removeItem(key + "-export");
+              } catch {}
+          }
+          page = 0;
+          save();
+        },
+      );
+    }
+    function basic(i) {
+      return field("项目名称", "name", i?.name || "") + select("分类", "c", cats, i?.c ?? 8);
+    }
+    function item(id) {
+      let i = book.items[id],
+        r = calc(book).rows[id];
+      modal(
+        i ? "编辑项目" : "新增预算项目",
+        basic(i) +
+          field("项目总价（包含已付款）", "total", i ? i.total / 100 : "", "money") +
+          select("进度", "signed", ["还在比较，先估价", "价格已确定 / 已签约"], i?.signed ? 1 : 0) +
+          field("剩余款项到期日（可选）", "due", i?.due || "", "date").replace("required", "") +
+          (i
+            ? btn("为此项目记账", "record(" + id + ")") +
+              (!i.logs.length ? btn("删除项目", "removeItem(" + id + ")", "link") : "")
+            : ""),
+        "保存项目",
+        (o) => {
+          if (r && yuan(o.total) < r.p) return fail("总价低于已付，请先核对退款");
+          book.items[id ?? book.items.length] = {
+            ...i,
+            name: o.name,
+            c: +o.c,
+            total: yuan(o.total),
+            signed: !!+o.signed,
+            due: o.due,
+            logs: i?.logs || [],
+          };
+          save();
+        },
+      );
+    }
+    function removeItem(id) {
+      if (confirm("删除该预算项目？")) {
+        book.items.splice(id, 1);
+        save();
+      }
+    }
+    function choose(id) {
+      return select(
+        "关联项目",
+        "idx",
+        ["＋ 新项目", ...book.items.map((i) => i.name)],
+        id === undefined ? 0 : id + 1,
+      );
+    }
+    function record(id) {
+      const kinds = ["付款", "退款", "意向金", "退意向金", "抵扣"];
+      modal(
+        "记一笔",
+        choose(id) +
+          '<div id="extra"></div>' +
+          select(
+            "款项类型",
+            "kind",
+            [
+              "付款（含定金、尾款）",
+              "退款（退回已付成本）",
+              "支付可退意向金",
+              "收回意向金",
+              "意向金抵货款",
+            ],
+            0,
+          ) +
+          field("本次金额（元）", "n", "", "money") +
+          field("日期", "date", day(), "date") +
+          "<small>退款只改流水。若成交价也变了，请同步修改预算项目总价。</small>",
+        "保存流水",
+        (o) => {
+          let j = o.idx - 1,
+            i = book.items[j],
+            r = calc(book).rows[j],
+            l = { kind: kinds[o.kind], date: o.date, n: yuan(o.n) };
+          if (!l.n || l.date > day()) return fail("请输入正数金额，日期不能晚于今天");
+          if ((r?.p || 0) + paid(l) < 0 || (r?.h || 0) + hold(l) < 0)
+            return fail("超过该项目可退或可抵扣金额");
+          if (!i) {
+            i = {
+              name: o.name,
+              c: +o.c,
+              total: o.total ? yuan(o.total) : paid(l),
+              signed: l.kind === "付款",
+              due: o.due,
+              logs: [],
+            };
+            if (i.total < paid(l)) return fail("总价不能低于付款");
+            book.items.push(i);
+          }
+          if (j >= 0 && paid(l) > 0 && o.actual) {
+            if (yuan(o.actual) < r.p + paid(l)) return fail("成交总价不能低于累计付款");
+            i.total = yuan(o.actual);
+            i.signed = true;
+          }
+          i.logs.push(l);
+          book.cash -= paid(l) + hold(l);
+          save();
+        },
+      );
+      let s = $("[name=idx]");
+      s.onchange = () => {
+        $("#extra").innerHTML = +s.value
+          ? field("确认成交总价（变更或转签约时填写）", "actual", "", "money").replace(
+              "required",
+              "",
+            ) + "<small>留空则沿用原估价或合同。付款日期可在预算中修改。</small>"
+          : basic() +
+            "<details><summary>分次付款？填写合同及尾款</summary>" +
+            field("合同总价（付全款可留空）", "total", "", "money").replace("required", "") +
+            field("尾款日期（可选）", "due", "", "date").replace("required", "") +
+            "</details>";
+      };
+      s.onchange();
+    }
+    function undo(id) {
+      if (confirm("撤销该项目最后一笔流水？预算项目和总价保留。")) {
+        let l = book.items[id].logs.pop();
+        book.cash += paid(l) + hold(l);
+        save();
+      }
+    }
+    const checks = [
+      ["设计与量房", 0],
+      ["拆除与清运", 1],
+      ["水电改造", 2],
+      ["防水与美缝", 2],
+      ["门窗", 3],
+      ["空调安装辅材", 4],
+      ["柜体五金", 5],
+      ["水槽与龙头", 6],
+      ["家电配送安装", 7],
+      ["床垫", 8],
+      ["窗帘与灯具", 9],
+      ["网络设备", 10],
+      ["开荒保洁", 11],
+      ["搬家运输", 11],
+    ];
+    const remain = (n) => (n < 0 ? "超出 " : "剩余 ") + money(Math.abs(n));
+    const impact = (f, d) =>
+      d > 0 && f > 0
+        ? "占用原有余量的 " + ((100 * d) / f).toFixed(1) + "%"
+        : d > 0
+          ? "当前已无可用预算"
+          : d < 0
+            ? "可释放 " + money(-d)
+            : "预算不变";
+    function welcome() {
+      $("nav").innerHTML = "";
+      $("#switcher").innerHTML = btn("导入备份", "restore()", "link") + btn("体验示例", "go(0)");
+      $("main").innerHTML =
+        `<div class="intro"><article><span class="tag">装修有数　/　本地体验版 0.2</span><h1>花钱之前，<br>心里有数。</h1><p>扣掉合同尾款、还没买的东西和应急预留，<br>看看装修还能花多少钱。</p><div class="actions">${btn("创建我的账本", "settings(true)", "primary")}${btn("打开示例账本 →", "go(0)")}</div><small>免注册 · 无需联网 · 数据保存在当前浏览器</small></article>
+<section class="try"><div class="row"><b>沙发换一款，预算够吗？</b><small>试一试</small></div>${$("#room").innerHTML}
+<div class="row"><span>原价 ¥8,000</span><b id="quote"></b></div><input aria-label="沙发新价格" type="range" min="8000" max="30000" step="500" value="18000" id="slider">
+<div id="effect"></div>${btn("带入示例试算 →", "go(0);simulate(4,landingPrice)", "sun")}</section></div>
+<div class="strip">${[
+          ["01", "核对漏项", "运输、五金、保洁，哪些还没算？", "go(6)"],
+          ["02", "一起算升级", "几项加价叠在一起，还剩多少？", "go(5)"],
+          ["03", "看近期付款", "总预算够，未来 30 天钱够付吗？", "go(3)"],
+        ]
+          .map(([i, t, s, f]) =>
+            btn("<small>" + i + "　/　示例</small><h2>" + t + " ↗</h2>" + s, f),
+          )
+          .join("")}</div>`;
+      let a = $("#slider");
+      a.oninput = () => {
+        landingPrice = +a.value;
+        let d = landingPrice * 100 - 800000;
+        $("#quote").textContent = "换成 " + money(landingPrice * 100);
+        $("#effect").innerHTML =
+          "<small>示例原有余量 ¥17,000 · " +
+          impact(1700000, d) +
+          "</small><strong>" +
+          remain(1700000 - d) +
+          "</strong>";
+      };
+      a.oninput();
+    }
+    function unresolved() {
+      return checks.filter(
+        ([s], j) => !book.review?.[j] && !book.items.some((i) => i.check === j || i.name === s),
+      ).length;
+    }
+    function checklist() {
+      return panel(
+        "哪些钱可能还没算？　" + unresolved() + " 项待核对",
+        "<small>按常见费用逐项核对。已包含在报价里的费用不用重复添加。同名项目自动关联，清单仅供参考。</small>" +
+          checks
+            .map(([s, c], j) => {
+              let i = book.items.findIndex((i) => i.check === j || i.name === s);
+              return line(
+                s + "<br><small>" + cats[c] + "</small>",
+                i >= 0
+                  ? btn("已列入 · " + money(book.items[i].total), "item(" + i + ")", "link")
+                  : btn(
+                      ["待确认", "已在报价内", "不需要"][book.review?.[j] || 0],
+                      "reviewItem(" + j + ")",
+                    ),
+              );
+            })
+            .join(""),
+      );
+    }
+    function reviewItem(j) {
+      modal(
+        checks[j][0],
+        select(
+          "这项费用怎么处理？",
+          "state",
+          ["待确认", "已在报价内", "不需要", "另购，加入预算"],
+          book.review?.[j] || 0,
+        ) + '<div id="cost"></div>',
+        "确认",
+        (o) => {
+          book.review ??= {};
+          book.review[j] = +o.state % 3;
+          if (+o.state === 3)
+            book.items.push({
+              name: checks[j][0],
+              check: j,
+              c: checks[j][1],
+              total: yuan(o.cost),
+              due: "",
+              signed: false,
+              logs: [],
+            });
+          save();
+        },
+      );
+      let s = $("[name=state]");
+      s.onchange = () =>
+        ($("#cost").innerHTML =
+          s.value === "3" ? field("预计花费（元）", "cost", "", "money") : "");
+    }
+    function decisions() {
+      let m = calc(book),
+        active = m.rows.filter((i) => i.plan != null),
+        done = m.rows.filter((i) => i.base != null),
+        delta = sum(active.map((i) => i.plan - i.rest - i.p)),
+        used = sum(done.map((i) => i.rest + i.p - i.base));
+      return (
+        '<div class="grid">' +
+        panel(
+          "升级清单 · 备选",
+          "<small>备选只参与试算，同一项目保留一个新报价。采纳后才调整预算，不会记为付款。</small>" +
+            line("全部采纳后", remain(m.free - delta)) +
+            line("合计差额", (delta > 0 ? "+" : "") + money(delta)) +
+            "<p>" +
+            impact(m.free, delta) +
+            "</p>" +
+            active
+              .map((i) =>
+                line(
+                  esc(i.name) +
+                    "<br><small>" +
+                    money(i.p + i.rest) +
+                    " → " +
+                    money(i.plan) +
+                    "</small>",
+                  btn("采纳", "adopt(" + i.id + ")") +
+                    btn("移除", "dropPlan(" + i.id + ")", "link"),
+                ),
+              )
+              .join("") +
+            btn("再算一项", "simulate()", "primary"),
+        ) +
+        panel(
+          "已采纳 · 已计入预算",
+          line("相对最初方案净变化", (used > 0 ? "+" : "") + money(used)) +
+            done
+              .map((i) =>
+                line(
+                  esc(i.name) +
+                    "<br><small>" +
+                    money(i.base) +
+                    " → " +
+                    money(i.rest + i.p) +
+                    "</small>",
+                  !i.signed && i.p <= i.base
+                    ? btn("回到原价", "resetPrice(" + i.id + ")")
+                    : "已履约或已签约",
+                ),
+              )
+              .join("") +
+            "<small>以首次采纳前的价格为基准，后续修改也计入差额。</small>",
+        ) +
+        "</div>"
+      );
+    }
+    function dropPlan(id) {
+      delete book.items[id].plan;
+      save();
+    }
+    function adopt(id) {
+      let i = book.items[id];
+      if (i.signed || i.plan < calc(book).rows[id].p)
+        return alert("已签约或新价低于已付金额，请核对项目。");
+      i.base ??= Math.max(i.total, calc(book).rows[id].p);
+      i.total = i.plan;
+      dropPlan(id);
+    }
+    function resetPrice(id) {
+      let i = book.items[id];
+      i.total = i.base;
+      delete i.base;
+      dropPlan(id);
+    }
+    function simulate(id, price) {
+      modal(
+        "算一算 · 不改正式预算",
+        choose(id) +
+          '<div id="old"></div>' +
+          field("新总价（元）", "price", price || "", "money") +
+          '<div id="result" class="summary"></div><small>仅计算这一项。已签约项目和临时新项目可试算，若要保存，请先在预算中建立未签约项目。</small>',
+        "保存到升级清单",
+        (o) => {
+          let i = book.items[o.idx - 1];
+          if (!i || i.signed || yuan(o.price) < calc(book).rows[o.idx - 1].p)
+            return fail("请核对项目及金额");
+          i.plan = yuan(o.price);
+          page = 5;
+          save();
+        },
+      );
+      let f = $("form"),
+        m = calc(book);
+      f.oninput = () => {
+        let r = m.rows[f.elements.idx.value - 1],
+          old = r ? r.rest + r.p : 0,
+          n = yuan(f.elements.price.value),
+          d = n - old,
+          left = m.free - d;
+        $("#old").textContent = "原计划 " + money(old) + " · " + remain(m.free);
+        $("#result").innerHTML = !f.elements.price.value
+          ? "输入价格查看变化"
+          : n < (r?.p || 0)
+            ? "新价低于已付款"
+            : line(d >= 0 ? "多花" : "节省", money(Math.abs(d))) +
+              line("预计总花费", money(book.budget - book.reserve - left)) +
+              line("预留后", remain(left)) +
+              impact(m.free, d);
+        $("form .primary").disabled = !r || r.signed || n < r.p || !d;
+      };
+      f.oninput();
+    }
+    function toolsPanel() {
+      let m = calc(book),
+        count = m.rows.filter((i) => i.plan != null).length;
+      return (
+        '<div class="strip">' +
+        btn("<small>预算依据</small><h2>这个数怎么算？</h2>查看每一项扣减", "explain()") +
+        btn(
+          "<small>漏项检查</small><h2>" + unresolved() + " 项待核对</h2>检查哪些费用还没算",
+          "go(6)",
+        ) +
+        btn("<small>升级清单</small><h2>" + count + " 个备选方案</h2>一起算算加价的影响", "go(5)") +
+        "</div>"
+      );
+    }
+    function explain() {
+      let m = calc(book);
+      modal(
+        "按已录项目计算",
+        line("总预算", money(book.budget)) +
+          m.amounts
+            .map((n, i) =>
+              line(
+                ["已付净成本", "已签约剩余款", "未签约剩余估价", "应急预留"][i],
+                "− " + money(n),
+              ),
+            )
+            .join("") +
+          line("预算余量", remain(m.free)) +
+          "<small>同一合同已付部分只扣一次。可退意向金占用现金，抵扣前不计成本。备选及未填项目未计入。</small>",
+        "知道了",
+        () => D.close(),
+      );
+    }
+    function lastExport() {
+      try {
+        return localStorage.getItem(key + "-export") || "暂无";
+      } catch {
+        return "未知";
+      }
+    }
+    function erase() {
+      if (
+        !blocked &&
+        localStorage.getItem(key) === raw &&
+        prompt("请先备份。输入“清除”永久删除本机 V0.2 账本") === "清除"
+      ) {
+        localStorage.removeItem(key);
+        localStorage.removeItem(key + "-export");
+        location.reload();
+      }
+    }
+    function backup() {
+      let a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(book)], { type: "application/json" }));
+      a.download = (demo ? "示例" : "装修账本") + day() + ".json";
+      a.click();
+      if (!demo && !blocked) {
+        localStorage.setItem(key + "-export", day());
+        render();
+      }
+      setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+    }
+    function restore() {
+      let a = document.createElement("input");
+      a.type = "file";
+      a.accept = ".json";
+      a.onchange = async () => {
+        try {
+          let b = validate(JSON.parse(await a.files[0].text()));
+          if (blocked) return alert("本地保存不可用，请勿覆盖。");
+          if (
+            confirm(
+              "共 " +
+                b.items.length +
+                " 个项目，总预算 " +
+                money(b.budget) +
+                "，" +
+                remain(calc(b).free) +
+                "。\n" +
+                "将「" +
+                b.name +
+                "」恢复为个人账本？会覆盖本机个人账本，请先备份。",
+            )
+          ) {
+            localStorage.removeItem(key + "-export");
+            book = b;
+            demo = false;
+            page = 0;
+            save();
+          }
+        } catch {
+          alert("无法读取，请选择本体验版导出的完整 JSON 备份。");
+        }
+      };
+      a.click();
+    }
+    let landingPrice = 18000;
+    if (demo) welcome();
+    else render();
+  </script>
+</html>
