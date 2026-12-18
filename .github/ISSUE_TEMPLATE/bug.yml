@@ -1,0 +1,25 @@
+name: 计算或操作问题
+description: 数字不对、页面打不开、保存或恢复遇到困难
+title: "[问题] "
+body:
+  - type: markdown
+    attributes:
+      value: 此处公开可见。请用虚构金额举例，勿上传账本、合同、个人资料或真实截图。
+  - type: input
+    id: device
+    attributes:
+      label: 使用设备与浏览器
+      placeholder: 例如 iPhone，Safari，网页版
+  - type: textarea
+    id: steps
+    attributes:
+      label: 你做了哪些操作？
+      placeholder: 例如添加一份 1 万元合同，再给同一项目记一笔 2 千元定金。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 你期待看到什么？实际看到了什么？
+    validations:
+      required: true

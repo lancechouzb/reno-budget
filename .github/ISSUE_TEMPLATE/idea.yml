@@ -1,0 +1,21 @@
+name: 使用建议与体验
+description: 分享装修时的真实困惑、使用感受或功能建议
+title: "[体验] "
+body:
+  - type: markdown
+    attributes:
+      value: 反馈公开可见。描述场景即可，请省略真实金额、住址和联系方式，不要上传账本。
+  - type: textarea
+    id: context
+    attributes:
+      label: 你当时正在做什么装修决定？
+      placeholder: 例如比较两份全屋定制报价。
+    validations:
+      required: true
+  - type: textarea
+    id: feedback
+    attributes:
+      label: 哪里有帮助，或者哪里让你卡住了？
+      placeholder: 如果只改一处，你希望改什么？
+    validations:
+      required: true
