@@ -3,7 +3,7 @@
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><title>装修有数 · V0.2 本地体验版</title>
+  /><title>装修有数 · V0.2.1</title>
   <style>
     * {
       box-sizing: border-box;
@@ -481,6 +481,97 @@
         overflow-wrap: anywhere;
       }
     }
+    .learn {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+    .learn .link {
+      color: var(--g);
+      padding: 4px 0;
+      border-bottom: 1px solid #a8bfb0;
+      border-radius: 0;
+      font-size: 14px;
+    }
+    footer .learn {
+      justify-content: center;
+    }
+    .state {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #d4e4d7;
+      background: #edf5eb;
+      color: #205943;
+      padding: 12px 17px;
+      margin: 0 0 16px;
+      gap: 8px;
+      border-radius: 13px;
+      font-size: 14px;
+      flex-wrap: wrap;
+    }
+    .state button {
+      font-size: 14px;
+      padding: 7px 12px;
+    }
+    .danger {
+      background: #fff0da;
+      color: #884316;
+    }
+    .reading {
+      overflow-wrap: anywhere;
+    }
+    .reading h3 {
+      font-size: 16px;
+      margin: 17px 0 4px;
+    }
+    .reading p,
+    .step {
+      margin: 10px 0 16px;
+      color: #465c53;
+    }
+    .reading a {
+      color: var(--g);
+    }
+    .step {
+      display: flex;
+      gap: 14px;
+      border-top: 1px solid #eee;
+      padding-top: 12px;
+    }
+    .step span {
+      font-weight: bold;
+      color: #a35b2d;
+    }
+    .step p {
+      margin: 4px 0;
+      font-size: 14px;
+    }
+    .reading .primary {
+      width: 100%;
+    }
+    #alert:not(:empty) {
+      padding: 10px;
+    }
+    @media (max-width: 600px) {
+      .state {
+        padding: 12px;
+        font-size: 13px;
+      }
+      .state small {
+        font-size: 12px;
+      }
+      .state button {
+        padding: 6px 9px;
+      }
+      .top h1 {
+        overflow-wrap: anywhere;
+      }
+      .learn {
+        margin: 7px 0;
+      }
+    }
   </style>
   <header>
     <div>
@@ -613,9 +704,17 @@
     function validate(b) {
       const str = (s) => typeof s === "string" && s.length <= 80,
         num = (n) => Number.isSafeInteger(n) && n >= 0 && n <= 1e12,
-        date = (s) => typeof s === "string" && /^\d{4}-\d\d-\d\d$/.test(s) && !isNaN(Date.parse(s));
+        date = (s) =>
+          typeof s === "string" &&
+          /^\d{4}-\d\d-\d\d$/.test(s) &&
+          !isNaN(Date.parse(s)) &&
+          new Date(s).toISOString().slice(0, 10) === s;
       if (
         b.v !== 1 ||
+        b.reserve > b.budget ||
+        !b.name?.trim() ||
+        (b.savedAt !== undefined &&
+          (!Number.isSafeInteger(b.savedAt) || b.savedAt < 0 || b.savedAt > 8640000000000000)) ||
         (b.review !== undefined &&
           (!b.review ||
             typeof b.review !== "object" ||
@@ -695,10 +794,7 @@
       for (const i of book.items) if (i.signed || i.plan < sum(i.logs.map(paid))) delete i.plan;
       if (!demo && !blocked)
         try {
-          if (localStorage.getItem(key) !== raw) throw Error();
-          let s = JSON.stringify(book);
-          localStorage.setItem(key, s);
-          raw = s;
+          persist(book);
         } catch {
           blocked = true;
           warn("未能保存，可能有其他窗口修改或空间不足。请立即导出备份。");
@@ -861,45 +957,17 @@
               btn("校准余额与预算", "settings()"),
           ) +
           "</div>";
-      if (page === 4)
-        grid =
-          '<div class="grid">' +
-          panel(
-            "账本设置",
-            btn("修改预算与余额", "settings()") +
-              "<p>此版本支持一个个人账本。示例修改仅在本次体验有效。</p>",
-          ) +
-          panel(
-            "本机数据",
-            "<p>个人账本仅保存在当前浏览器，未加密、不同步。清理数据、更换浏览器或移动网页文件可能导致无法读取。请定期导出并妥善保存。</p><br>" +
-              btn("导出当前账本", "backup()") +
-              " " +
-              btn("恢复备份", "restore()"),
-          ) +
-          "</div>";
+      if (page === 4) grid = vault();
       if (page === 5 || page === 6)
         grid = btn("← 返回总览", "go(0)", "link") + (page === 5 ? decisions() : checklist());
       if (page === 1) grid = btn("核对漏项", "go(6)") + " " + btn("升级清单", "go(5)") + grid;
-      if (
-        page === 0 &&
-        !demo &&
-        book.items.length &&
-        (lastExport() === "暂无" || lastExport() <= day(-7))
-      )
-        grid += note(
-          "请保留一份本机账本副本。清理浏览器可能丢失数据。 " + btn("导出备份", "backup()"),
-        );
-      if (page === 4 && !demo)
-        grid +=
-          note("上次请求导出：" + lastExport() + "。请核实文件已保存。") +
-          btn("清除本机账本", "erase()");
       $("main").innerHTML =
         '<div class="top row"><div><h1>' +
         esc(book.name) +
         " " +
         (demo ? '<span class="tag">示例账本</span>' : "") +
         "</h1><small>" +
-        (demo ? "随意试算，刷新后重置" : "本机账本 · 请定期备份") +
+        (demo ? "随意试算，刷新后重置" : "个人账本") +
         '</small></div><div class="actions">' +
         btn(
           "算一算",
@@ -907,13 +975,15 @@
         ) +
         btn("＋ 记一笔", "record()", "primary") +
         "</div></div>" +
+        statusBar() +
         grid +
-        "<footer>装修有数　·　V0.2 本地体验版　" +
+        "<footer>装修有数　·　V0.2.1　" +
         btn("备份与恢复", "go(4)", "link") +
+        helpLinks() +
         "</footer>";
     }
     function example() {
-      if (blocked && !confirm("当前修改可能未保存，确定切换？")) return;
+      if (blocked) return alert("保存异常，请先导出账本并重新打开网页。");
       demo = true;
       book = sample();
       go(0);
@@ -971,6 +1041,11 @@
       $("#error").textContent = s;
     }
     function settings(fresh = false) {
+      if (fresh && blocked)
+        return info(
+          "暂时不能建账",
+          "<p>本机存储不可用或已有数据异常。请使用常用浏览器并检查存储权限，暂时可体验示例。</p>",
+        );
       let b = fresh ? { name: "我的新家", budget: "", reserve: 0, cash: 0, items: [] } : book;
       modal(
         fresh ? "创建我的账本" : "修改账本",
@@ -979,7 +1054,9 @@
           field("其中，应急预留", "reserve", b.reserve / 100, "money") +
           field("现在手头可用的装修款", "cash", b.cash / 100, "money") +
           "<small>余额用于近期付款提醒。还没确定可以先填 0。</small>" +
-          (fresh ? "<p>已内置 13 类装修项目，可在预算中逐项添加。</p>" : ""),
+          (fresh
+            ? "<p class=summary>提交后自动保存到当前浏览器。数据未加密，不会上传或跨设备同步。请避免无痕模式，定期在「我的」导出备份。</p>"
+            : ""),
         "保存",
         (o) => {
           if (yuan(o.reserve) > yuan(o.budget)) return fail("预留不能高于总预算");
@@ -994,10 +1071,6 @@
           };
           if (fresh) {
             demo = false;
-            if (!blocked)
-              try {
-                localStorage.removeItem(key + "-export");
-              } catch {}
           }
           page = 0;
           save();
@@ -1153,7 +1226,7 @@
       $("nav").innerHTML = "";
       $("#switcher").innerHTML = btn("导入备份", "restore()", "link") + btn("体验示例", "go(0)");
       $("main").innerHTML =
-        `<div class="intro"><article><span class="tag">装修有数　/　本地体验版 0.2</span><h1>花钱之前，<br>心里有数。</h1><p>扣掉合同尾款、还没买的东西和应急预留，<br>看看装修还能花多少钱。</p><div class="actions">${btn("创建我的账本", "settings(true)", "primary")}${btn("打开示例账本 →", "go(0)")}</div><small>免注册 · 无需联网 · 数据保存在当前浏览器</small></article>
+        `<div class="intro"><article><span class="tag">装修有数　/　体验版 0.2.1</span><h1>花钱之前，<br>心里有数。</h1><p>扣掉合同尾款、还没买的东西和应急预留，<br>看看装修还能花多少钱。</p><div class="actions">${btn("创建我的账本", "settings(true)", "primary")}${btn("打开示例账本 →", "go(0)")}</div><small>免注册 · 账本只保存在当前浏览器</small>${helpLinks()}</article>
 <section class="try"><div class="row"><b>沙发换一款，预算够吗？</b><small>试一试</small></div>${$("#room").innerHTML}
 <div class="row"><span>原价 ¥8,000</span><b id="quote"></b></div><input aria-label="沙发新价格" type="range" min="8000" max="30000" step="500" value="18000" id="slider">
 <div id="effect"></div>${btn("带入示例试算 →", "go(0);simulate(4,landingPrice)", "sun")}</section></div>
@@ -1380,69 +1453,279 @@
         () => D.close(),
       );
     }
+    const helpLinks = () =>
+      '<div class="learn">' +
+      btn("一分钟上手", "guide()", "link") +
+      btn("隐私与保存", "privacy()", "link") +
+      "</div>";
+    function info(title, content) {
+      D.innerHTML =
+        '<div class="row"><h2>' +
+        title +
+        "</h2>" +
+        btn("关闭", "D.close()", "link") +
+        '</div><div class="reading">' +
+        content +
+        "</div>";
+      if (!D.open) D.showModal();
+      D.scrollTop = 0;
+    }
+    function guide() {
+      info(
+        "一分钟上手",
+        [
+          [
+            "先建账，分清两笔钱",
+            "总预算填整个装修打算花的钱，应急预留包含在内。可用资金填今天能拿出来付款的钱。",
+          ],
+          [
+            "列项目，再记付款",
+            "在「预算」添加合同或估价。合同总价 3 万、已付 5 千，点「记一笔」关联同一个项目，尾款就剩 2.5 万。补记历史支出后到「资金」校准余额。",
+          ],
+          [
+            "换个报价试算",
+            "点「算一算」选择未签约项目。备选不会改预算，采纳也不会自动记作付款。到「资金」看未来 30 天要付多少。",
+          ],
+          [
+            "换手机前先备份",
+            "在「我的」导出个人账本，确认 JSON 文件能找到。新设备打开同一网址，选「导入备份」，先核对再恢复。",
+          ],
+        ]
+          .map(
+            ([h, s], j) =>
+              '<div class="step"><span>0' +
+              (j + 1) +
+              "</span><div><b>" +
+              h +
+              "</b><p>" +
+              s +
+              "</p></div></div>",
+          )
+          .join("") +
+          (demo && !raw
+            ? btn("创建我的账本", "settings(true)", "primary")
+            : btn("查看预算", "D.close();go(1)", "primary")),
+      );
+    }
+    function privacy() {
+      info(
+        "隐私与保存",
+        `<h3>谁能看到？</h3><p>应用只把账本写入当前浏览器，不上传给作者或 GitHub，也没有接入统计。访问在线版时，GitHub Pages 会记录访问 IP。账本和备份未加密，同一浏览器的使用者及同源网页脚本可能读取数据。请勿记录账号密码或证件号。</p>
+<h3>下次打开还有吗？</h3><p>确认已保存后，在同一设备、同一浏览器用原网址打开。建议固定使用 Safari 或 Chrome。微信内置浏览器和系统浏览器的记录可能不互通。退出无痕模式、清除数据或浏览器回收空间都可能丢失记录。</p>
+<h3>怎样迁移或删除？</h3><p>没有云端副本。先导出，再在新设备导入。恢复会替换目标端个人账本。在「我的」可清除本机账本，下载的备份需另外删除。</p>
+<a href="https://github.com/lancechouzb/reno-budget/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">完整隐私说明 ↗</a>`,
+      );
+    }
+    function persist(next) {
+      if (blocked || localStorage.getItem(key) !== raw) throw Error();
+      const stamp = Date.now(),
+        data = JSON.stringify({ ...validate(next), savedAt: stamp });
+      localStorage.setItem(key, data);
+      if (localStorage.getItem(key) !== data) throw Error();
+      next.savedAt = stamp;
+      raw = data;
+    }
+    function statusBar() {
+      if (demo) return "";
+      const stamp = book.savedAt
+        ? new Date(book.savedAt).toLocaleString("zh-CN", { hour12: false })
+        : "";
+      const state = blocked
+        ? "保存异常 · 请立即导出当前内容"
+        : stamp
+          ? "已自动保存到本机 · " + stamp
+          : "已从本机读取 · 修改后自动保存";
+      const last = lastExport();
+      return (
+        '<div role="status" class="state ' +
+        (blocked ? "danger" : "") +
+        '"><div><b>' +
+        state +
+        "</b><br><small>" +
+        (last === "暂无"
+          ? "尚未导出备份"
+          : last === "未知"
+            ? "导出记录不可用"
+            : "上次发起导出 " + last + (last <= day(-7) ? " · 建议重新备份" : "")) +
+        " · 不跨设备同步</small></div>" +
+        btn("导出备份", "backup()") +
+        "</div>"
+      );
+    }
+    function vault() {
+      return (
+        '<div class="grid">' +
+        panel(
+          "使用与隐私",
+          helpLinks() +
+            '<p class="muted">一个浏览器保留一个个人账本。示例只供体验，刷新即重置。</p><br>' +
+            btn(demo ? "修改示例预算" : "修改预算与余额", "settings()"),
+        ) +
+        panel(
+          "备份与恢复",
+          '<p>换手机、换浏览器或清理网站数据前，请把 JSON 文件保存到自己能找到的位置。备份未加密，请勿分享。</p><br><div class="actions">' +
+            (demo
+              ? raw
+                ? btn("返回个人账本再备份", "location.reload()")
+                : btn("导出示例", "backup()")
+              : btn("导出个人账本", "backup()", "primary")) +
+            btn("检查或恢复备份", "restore()") +
+            "</div><p><small>选文件后先预览。只有确认恢复才会替换个人账本。</small></p>",
+        ) +
+        "</div>" +
+        (!demo
+          ? "<details><summary>清除本机数据</summary><p>此操作不可撤销，不会删除已下载的文件。</p>" +
+            btn("清除本机账本", "erase()", "bad") +
+            "</details>"
+          : "")
+      );
+    }
     function lastExport() {
       try {
-        return localStorage.getItem(key + "-export") || "暂无";
+        const date = localStorage.getItem(key + "-export");
+        return /^\d{4}-\d\d-\d\d$/.test(date) ? date : "暂无";
       } catch {
         return "未知";
       }
     }
     function erase() {
-      if (
-        !blocked &&
-        localStorage.getItem(key) === raw &&
-        prompt("请先备份。输入“清除”永久删除本机 V0.2 账本") === "清除"
-      ) {
-        localStorage.removeItem(key);
-        localStorage.removeItem(key + "-export");
-        location.reload();
+      if (blocked) return alert("请先导出当前内容并重新打开网页核对。");
+      if (prompt("请先备份。输入“清除”永久删除本机个人账本") === "清除") {
+        try {
+          if (localStorage.getItem(key) !== raw) throw Error();
+          localStorage.removeItem(key + "-export");
+          localStorage.removeItem(key);
+          location.reload();
+        } catch {
+          alert("清除失败。请检查浏览器权限或其他窗口的修改。");
+        }
       }
     }
-    function backup() {
-      let a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(book)], { type: "application/json" }));
-      a.download = (demo ? "示例" : "装修账本") + day() + ".json";
+    function backup(data = book, isDemo = demo, inside = false) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(
+        new Blob(
+          [
+            JSON.stringify({
+              ...data,
+              backupKind: isDemo ? "sample" : "personal",
+              exportedAt: Date.now(),
+            }),
+          ],
+          { type: "application/json" },
+        ),
+      );
+      a.download = (isDemo ? "示例-" : "装修账本-") + day() + "-" + Date.now() + ".json";
+      document.body.append(a);
       a.click();
-      if (!demo && !blocked) {
-        localStorage.setItem(key + "-export", day());
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+      if (!isDemo && !blocked) {
+        try {
+          localStorage.setItem(key + "-export", day());
+        } catch {}
         render();
       }
-      setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+      let msg =
+        "已发起下载，请在「文件」或下载列表里确认找到 " +
+        esc(a.download) +
+        "。若未下载，请换用支持下载的浏览器。切换浏览器前请先保留原数据。";
+      if (inside) $("#downloadHint").innerHTML = msg;
+      else
+        info(
+          isDemo ? "已请求导出示例" : "请确认备份文件",
+          "<p>" + msg + "</p>" + btn("检查备份文件", "restore()"),
+        );
     }
     function restore() {
-      let a = document.createElement("input");
+      const a = document.createElement("input");
       a.type = "file";
-      a.accept = ".json";
+      a.accept = ".json,application/json";
       a.onchange = async () => {
+        const file = a.files?.[0];
+        if (!file) return;
         try {
-          let b = validate(JSON.parse(await a.files[0].text()));
-          if (blocked) return alert("本地保存不可用，请勿覆盖。");
-          if (
-            confirm(
-              "共 " +
-                b.items.length +
-                " 个项目，总预算 " +
-                money(b.budget) +
-                "，" +
-                remain(calc(b).free) +
-                "。\n" +
-                "将「" +
-                b.name +
-                "」恢复为个人账本？会覆盖本机个人账本，请先备份。",
-            )
-          ) {
-            localStorage.removeItem(key + "-export");
-            book = b;
-            demo = false;
-            page = 0;
-            save();
-          }
+          const input = JSON.parse(await file.text()),
+            b = validate(input),
+            m = calc(b);
+          const current = raw ? validate(JSON.parse(raw)) : null;
+          const personal = input.backupKind === "personal",
+            sampleFile = input.backupKind === "sample";
+          const summary = (x) =>
+            esc(x.name) + " · " + x.items.length + " 个项目 · " + money(x.budget);
+          const overwrite = !!current;
+          info(
+            "核对备份",
+            "<small>" +
+              esc(file.name) +
+              "</small><h3>" +
+              (sampleFile ? "示例备份" : personal ? "个人备份" : "旧版备份 · 请确认来源") +
+              "</h3>" +
+              summary(b) +
+              line("流水条数", sum(b.items.map((i) => i.logs.length))) +
+              line("已付成本", money(m.amounts[0])) +
+              line("预算余量", remain(m.free)) +
+              "<p>文件结构检查通过，尚未修改账本。关闭即可取消。</p>" +
+              (overwrite
+                ? note("当前个人账本<br>" + summary(current) + "<br>恢复将替换以上全部数据。") +
+                  btn("先导出当前个人账本", "", "prior") +
+                  '<p id="downloadHint"></p>'
+                : "") +
+              (blocked
+                ? note("保存异常，已暂停恢复。请先保留现有账本。")
+                : sampleFile
+                  ? note("示例文件仅供核对，不会覆盖个人账本。")
+                  : '<button class="primary" id="applyBackup">' +
+                    (overwrite ? "替换个人账本" : "恢复为个人账本") +
+                    "</button>") +
+              '<p id="restoreError" role="alert" class="bad"></p>',
+          );
+          if (overwrite) $(".prior").onclick = () => backup(current, false, true);
+          if ($("#applyBackup"))
+            $("#applyBackup").onclick = () => {
+              if (
+                overwrite &&
+                !confirm("确认覆盖「" + current.name + "」？未备份的旧记录无法找回。")
+              )
+                return;
+              delete b.backupKind;
+              delete b.exportedAt;
+              try {
+                persist(b);
+              } catch {
+                $("#restoreError").textContent =
+                  "未能确认恢复。请检查可用空间和其他窗口，保留原文件。";
+                return;
+              }
+              try {
+                localStorage.removeItem(key + "-export");
+              } catch {}
+              book = b;
+              demo = false;
+              D.close();
+              go(0);
+              info(
+                "已恢复到本机",
+                "<p>" + summary(b) + "</p><p>请核对项目与流水，确认无误后再处理原文件。</p>",
+              );
+            };
         } catch {
-          alert("无法读取，请选择本体验版导出的完整 JSON 备份。");
+          info(
+            "无法读取备份",
+            "<p>请选用装修有数导出的完整 JSON 文件。现有账本未被替换。</p>" +
+              btn("重新选择", "restore()"),
+          );
         }
       };
       a.click();
     }
+    window.addEventListener("storage", (e) => {
+      if ((e.key === key || e.key === null) && localStorage.getItem(key) !== raw) {
+        blocked = true;
+        warn("其他窗口已修改账本。请先导出当前内容，再刷新核对。");
+        if (!demo) render();
+      }
+    });
     let landingPrice = 18000;
     if (demo) welcome();
     else render();
